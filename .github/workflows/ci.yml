@@ -1,0 +1,158 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  test-api:
+    name: Unit tests - API (nsfw_onlyfans_bot)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11"]
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "${{ matrix.python-version }}"
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements-api.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install API deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-api.txt
+          pip install pytest
+
+      - name: Add repo to PYTHONPATH
+        run: echo "PYTHONPATH=$PWD" >> $GITHUB_ENV
+
+      - name: Run pytest (API)
+        run: pytest -q
+
+  test-chat-engine:
+    name: Unit tests - chat_engine
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11"]
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "${{ matrix.python-version }}"
+
+      - name: Install minimal deps for chat_engine
+        run: |
+          python -m pip install --upgrade pip
+          pip install fastapi==0.115.0 uvicorn[standard]==0.30.1 pydantic==2.8.2 pytest httpx
+
+      - name: Add repo to PYTHONPATH
+        run: echo "PYTHONPATH=$PWD" >> $GITHUB_ENV
+
+      - name: Run pytest (chat_engine)
+        run: pytest -q tests/test_chat_engine.py
+
+  smoke-torchserve:
+    name: Smoke - TorchServe container
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Build TorchServe image (local)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile.torchserve
+          push: false
+          tags: local/onlyfans-bot-torchserve:test
+
+      - name: Run TorchServe and health-check
+        shell: bash
+        run: |
+          echo "Starting TorchServe container..."
+          docker run -d --rm --name ts -p 8080:8080 -p 8081:8081 local/onlyfans-bot-torchserve:test
+
+          echo "Attempting to ping Inference API (8080) - 30 attempts, 2s each"
+          for i in {1..30}; do
+            if docker exec ts curl -fsS http://127.0.0.1:8080/ping >/dev/null 2>&1; then
+              echo "✓ TorchServe inference /ping is healthy!"
+              break
+            fi
+            echo "Waiting for TorchServe inference... ($i/30)"
+            sleep 2
+          done
+
+          # Re-check from the host too (mapped port)
+          curl -fsS http://localhost:8080/ping
+
+          # Optional: sanity check management API (may return empty list if no models)
+          echo "Management /models:"
+          curl -fsS http://localhost:8081/models || true
+
+      - name: Cleanup
+        if: always()
+        run: docker rm -f ts || true
+
+  e2e-compose:
+    name: E2E - docker-compose stack
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Build & start stack
+        shell: bash
+        run: |
+          docker compose -f docker-compose.dev.yml up --build -d
+
+          echo "Waiting for chat_engine on :9000/health (up to 80s)..."
+          for i in {1..40}; do
+            if curl -fsS http://localhost:9000/health >/dev/null 2>&1; then
+              echo "chat_engine ready"; break
+            fi
+            echo "Waiting for chat_engine... ($i/40)"
+            sleep 2
+          done
+
+          echo "Waiting for nsfw_api on :8001/health (up to 80s)..."
+          for i in {1..40}; do
+            if curl -fsS http://localhost:8001/health >/dev/null 2>&1; then
+              echo "nsfw_api ready"; break
+            fi
+            echo "Waiting for nsfw_api... ($i/40)"
+            sleep 2
+          done
+
+      - name: Smoke /health
+        run: curl -fsS http://localhost:8001/health
+
+      - name: Smoke /chat
+        run: |
+          curl -fsS -X POST http://localhost:8001/chat \
+            -H "Content-Type: application/json" \
+            -d '{"message":"Tell me something interesting","persona_id":"lia","session_id":"ci","user_id":"ci","strict":false}'
+
+      - name: Cleanup
+        if: always()
+        run: docker compose -f docker-compose.dev.yml down -v

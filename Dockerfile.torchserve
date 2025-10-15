@@ -1,0 +1,25 @@
+# Dockerfile.torchserve (CPU-friendly)
+FROM pytorch/torchserve:0.11.0-cpu
+
+WORKDIR /opt/model-server
+
+# Optional: extra libs for custom handlers
+COPY requirements-torchserve.txt /tmp/requirements-torchserve.txt
+RUN pip install --no-cache-dir -r /tmp/requirements-torchserve.txt || true
+
+# Model store
+ENV MODEL_STORE=/opt/model-server/model-store
+RUN mkdir -p ${MODEL_STORE}
+
+# Bind to all interfaces
+RUN echo "inference_address=http://0.0.0.0:8080" > /opt/model-server/config.properties && \
+    echo "management_address=http://0.0.0.0:8081" >> /opt/model-server/config.properties && \
+    echo "metrics_address=http://0.0.0.0:8082" >> /opt/model-server/config.properties
+
+# Optionally add prebuilt models:
+# COPY model-store/ ${MODEL_STORE}/
+# and pass --models ... in CMD or use management API to register
+
+EXPOSE 8080 8081
+
+CMD ["torchserve", "--start", "--model-store", "/opt/model-server/model-store", "--ts-config", "/opt/model-server/config.properties"]

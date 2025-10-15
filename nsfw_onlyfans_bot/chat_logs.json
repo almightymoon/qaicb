@@ -1,0 +1,160 @@
+{
+  "u1::s1": [
+    {
+      "role": "user",
+      "text": "keep it intimate and gentle"
+    },
+    {
+      "role": "assistant",
+      "text": "[bohemian-sensual] Nyla: Keep it intimate and gentle I remember you mentioned “give me a creative compliment” earlier."
+    },
+    {
+      "role": "user",
+      "text": "keep it intimate and gentle"
+    },
+    {
+      "role": "assistant",
+      "text": "[nsfw engine unavailable]"
+    },
+    {
+      "role": "user",
+      "text": "give me a creative compliment"
+    },
+    {
+      "role": "assistant",
+      "text": "[sweet-flirty] Lia: Your curiosity stands out—most people skim, you *notice*. That’s rare and genuinely attractive."
+    },
+    {
+      "role": "user",
+      "text": "give me a creative compliment"
+    },
+    {
+      "role": "assistant",
+      "text": "[sweet-flirty] Lia: Your curiosity stands out—most people skim, you *notice*. That’s rare and genuinely attractive."
+    },
+    {
+      "role": "user",
+      "text": "keep it intimate and gentle"
+    },
+    {
+      "role": "assistant",
+      "text": "[nsfw engine unavailable]"
+    },
+    {
+      "role": "user",
+      "text": "keep it intimate and gentle"
+    },
+    {
+      "role": "assistant",
+      "text": "[nsfw engine unavailable]"
+    },
+    {
+      "role": "user",
+      "text": "give me a creative compliment"
+    },
+    {
+      "role": "assistant",
+      "text": "[sweet-flirty] Lia: Your curiosity stands out—most people skim, you *notice*. That’s rare and genuinely attractive."
+    },
+    {
+      "role": "user",
+      "text": "give me a creative compliment"
+    },
+    {
+      "role": "assistant",
+      "text": "[sweet-flirty] Lia: Your curiosity stands out—most people skim, you *notice*. That’s rare and genuinely attractive."
+    },
+    {
+      "role": "user",
+      "text": "keep it intimate and gentle"
+    },
+    {
+      "role": "assistant",
+      "text": "[nsfw engine unavailable]"
+    },
+    {
+      "role": "user",
+      "text": "keep it intimate and gentle"
+    },
+    {
+      "role": "assistant",
+      "text": "[nsfw engine unavailable]"
+    },
+    {
+      "role": "user",
+      "text": "keep it intimate and gentle"
+    },
+    {
+      "role": "assistant",
+      "text": "[nsfw engine error: ConnectError]"
+    },
+    {
+      "role": "user",
+      "text": "keep it intimate and gentle"
+    },
+    {
+      "role": "assistant",
+      "text": "[bohemian-sensual] Nyla: I’ll keep the pace slow and respectful—consent first, always. (noted earlier: “keep it intimate and gentle”)"
+    },
+    {
+      "role": "user",
+      "text": "keep it intimate and gentle"
+    },
+    {
+      "role": "assistant",
+      "text": "[bohemian-sensual] Nyla: I’ll keep the pace slow and respectful—consent first, always. (noted earlier: “keep it intimate and gentle”)"
+    },
+    {
+      "role": "user",
+      "text": "keep it intimate and gentle"
+    },
+    {
+      "role": "assistant",
+      "text": "[bohemian-sensual] Nyla: I’ll keep the pace slow and respectful—consent first, always. (noted earlier: “keep it intimate and gentle”)"
+    },
+    {
+      "role": "user",
+      "text": "keep it intimate and gentle"
+    },
+    {
+      "role": "assistant",
+      "text": "[bohemian-sensual] Nyla: I’ll keep the pace slow and respectful—consent first, always. (noted earlier: “keep it intimate and gentle”)"
+    },
+    {
+      "role": "user",
+      "text": "keep it intimate and gentle"
+    },
+    {
+      "role": "assistant",
+      "text": "[bohemian-sensual] Nyla: I’ll keep the pace slow and respectful—consent first, always. (noted earlier: “keep it intimate and gentle”)"
+    }
+  ],
+  "anon::default": [
+    {
+      "role": "user",
+      "text": "give me a creative compliment"
+    },
+    {
+      "role": "assistant",
+      "text": "[chat engine url not set]"
+    },
+    {
+      "role": "user",
+      "text": "give me a creative compliment"
+    },
+    {
+      "role": "assistant",
+      "text": "[chat engine url not set]"
+    }
+  ],
+  "user123::session123": [
+    {
+      "role": "user",
+      "text": "Tell me a bedtime story."
+    },
+    {
+      "role": "assistant",
+      "text": "[chat engine url not set]"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "source_id": "example123",
+  "raw_text": "Testing FastAPI POST to HDFS.",
+  "embedding": [
+    0.1,
+    0.2,
+    0.3
+  ]
+}

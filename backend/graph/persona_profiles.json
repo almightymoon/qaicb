@@ -1,0 +1,14 @@
+{
+  "flirty": {
+    "style": "flirty",
+    "intensity": 0.8
+  },
+  "dominant": {
+    "style": "dominant",
+    "intensity": 0.9
+  },
+  "romantic": {
+    "style": "romantic",
+    "intensity": 0.7
+  }
+}

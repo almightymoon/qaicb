@@ -1,0 +1,56 @@
+version: "3.8"
+
+services:
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  nsfw_api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: api
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - CHAT_ENGINE_URL=http://chat_engine:8000
+      # Leave NSFW_ENGINE_URL empty to avoid recursion until you have a real nsfw engine
+      - NSFW_ENGINE_URL=
+    ports:
+      - "8001:8000"
+    depends_on:
+    - redis
+    - chat_engine
+
+  chat_engine:
+    build:
+      context: ./chat_engine
+      dockerfile: Dockerfile
+    image: quantam-chat-engine:dev
+    environment:
+      - LOCAL_GEN_BACKEND=stub
+      - TS_URL=                     # leave empty unless TorchServe is running
+      - TS_MODEL_GENERAL=general-llm
+      - HF_MODEL_ID=
+    ports:
+      - "9000:8000"
+    depends_on:
+      - redis
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 5s
+      timeout: 2s
+      retries: 15
+
+  torchreq_backend:
+    build:
+      context: ./torchreq_streaming_project/backend
+    image: torchreq-backend:dev
+    environment:
+      - HDFS_URL=http://localhost:9870
+      - TORCHREQ_BACKEND_INGEST_URL=http://torchreq_backend:8000/ingest
+    ports:
+      - "8010:8000"
+    depends_on:
+      - redis

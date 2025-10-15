@@ -1,0 +1,11 @@
+{
+  "start": 0,
+  "flirty_greeting": 1,
+  "free_chat": -1,
+  "custom_offer": 3,
+  "pay_per_view": 5,
+  "exclusive_bundle": 6,
+  "tip_request": 4,
+  "thank_you": 2,
+  "exit": -2
+}

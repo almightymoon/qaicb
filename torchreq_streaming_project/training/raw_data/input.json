@@ -1,0 +1,32 @@
+[
+  {
+    "source_id": "001",
+    "text": "This is a safe, clean message.",
+    "nsfw": false,
+    "domain": "general"
+  },
+  {
+    "source_id": "002",
+    "text": "This contains adult content.",
+    "nsfw": true,
+    "domain": "adult"
+  },
+  {
+    "source_id": "003",
+    "text": "This is another clean message.",
+    "nsfw": false,
+    "domain": "finance"
+  },
+  {
+    "source_id": "001",
+    "text": "This is a safe, clean message.",
+    "nsfw": false,
+    "domain": "general"
+  },
+  {
+    "source_id": "004",
+    "text": "This is flagged as DND content.",
+    "nsfw": false,
+    "domain": "dnd"
+  }
+]

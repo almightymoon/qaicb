@@ -1,0 +1,14 @@
+{
+  "start": {
+    "romantic": 0.1
+  },
+  "flirty_greeting": {
+    "flirty": 0.1
+  },
+  "custom_offer": {
+    "flirty": 0.1
+  },
+  "exit": {
+    "flirty": 0.1
+  }
+}
